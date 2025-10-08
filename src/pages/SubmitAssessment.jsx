@@ -5,8 +5,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "http://127.0.0.1:8000";
-const API = `${BACKEND_URL}/api`;
+// ✅ FIX: Use Vite-style environment variable (not process.env)
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL
+    ? `${import.meta.env.VITE_API_URL}/api`
+    : "http://127.0.0.1:8000/api";
 
 const SubmitAssessment = () => {
   console.log("✅ SubmitAssessment component loaded");
@@ -42,10 +45,11 @@ const SubmitAssessment = () => {
     setIsSubmitting(true);
 
     try {
-      console.log("🚀 API endpoint:", `${API}/assessments`);
+      console.log("🚀 API endpoint:", `${API_BASE_URL}/assessments`);
       console.log("📦 Payload being sent:", formData);
 
-      const response = await axios.post(`${API}/assessments`, formData);
+      // ✅ Now this hits your Render backend in production
+      const response = await axios.post(`${API_BASE_URL}/assessments`, formData);
 
       console.log("✅ Assessment submitted:", response.data);
       alert("Assessment submitted successfully!");

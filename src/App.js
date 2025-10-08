@@ -25,8 +25,11 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 // Icons
 import { ChevronLeft, ChevronRight, Trophy, AlertTriangle, TrendingUp, User, Brain, Target, BookOpen, Clock, Activity, LogIn, Home, BarChart3, Users, CheckCircle } from 'lucide-react';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+// ✅ Works both locally & on Netlify (Vite-compatible)
+const API = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL}/api`
+  : "http://127.0.0.1:8000/api";
+
 
 // Assessment Form Component
 const AssessmentForm = () => {

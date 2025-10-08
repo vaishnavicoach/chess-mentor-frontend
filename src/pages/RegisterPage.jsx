@@ -7,9 +7,11 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { LogIn, UserPlus, Home } from 'lucide-react';
 
-
-const API = 'http://127.0.0.1:8000/api';
-
+// ✅ FIX: Use your environment variable instead of hardcoding localhost
+const API =
+  import.meta.env.VITE_API_URL
+    ? `${import.meta.env.VITE_API_URL}/api`
+    : 'http://127.0.0.1:8000/api';
 
 const RegisterPage = () => {
   const navigate = useNavigate();
@@ -21,6 +23,7 @@ const RegisterPage = () => {
     setIsRegistering(true);
 
     try {
+      // ✅ Automatically uses correct backend (local or Render)
       await axios.post(`${API}/coaches/register`, formData);
       alert('✅ Coach account created successfully! You can now log in.');
       navigate('/coach-login');
