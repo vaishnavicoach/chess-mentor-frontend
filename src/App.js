@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import '@/App.css';
-import RegisterPage from './pages/RegisterPage';
 import SubmitAssessment from "./pages/SubmitAssessment";
 
 // Import UI components
@@ -1051,77 +1050,65 @@ const CoachLogin = () => {
           <p className="text-slate-200 text-sm">Access your coaching dashboard</p>
         </CardHeader>
 
-        {/* Login Form */}
-        <CardContent className="p-8">
-          <form onSubmit={handleLogin} className="space-y-6">
-            <div>
-              <Label htmlFor="username" className="text-sm font-semibold text-gray-700">
-                Username
-              </Label>
-              <Input
-                id="username"
-                type="text"
-                value={formData.username}
-                onChange={(e) => setFormData({ ...formData, username: e.target.value })}
-                placeholder="Enter username"
-                required
-                className="mt-2"
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="password" className="text-sm font-semibold text-gray-700">
-                Password
-              </Label>
-              <Input
-                id="password"
-                type="password"
-                value={formData.password}
-                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                placeholder="Enter password"
-                required
-                className="mt-2"
-              />
-            </div>
-
-            <Button
-              type="submit"
-              disabled={isLogging}
-              className="w-full bg-slate-700 hover:bg-slate-800 text-white py-3 text-lg"
-            >
-              {isLogging ? 'Logging in...' : 'Login'}
-            </Button>
-
-            {/* 🔗 Register Navigation */}
-            <div className="text-center mt-4">
-              <Button
-                type="button"
-                variant="link"
-                onClick={() => navigate('/register')}
-                className="text-slate-600 hover:text-slate-800"
-              >
-                Need an account? Register
-              </Button>
-            </div>
-          </form>
-
-          {/* Back to Home */}
-          <div className="mt-8 pt-6 border-t">
-            <Button
-              onClick={() => navigate('/')}
-              variant="outline"
-              className="w-full border-slate-300 text-slate-600 hover:bg-slate-50"
-            >
-              <Home className="w-4 h-4 mr-2" />
-              Back to Home
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+  {/* Login Form */}
+<CardContent className="p-8">
+  <form onSubmit={handleLogin} className="space-y-6">
+    <div>
+      <Label htmlFor="username" className="text-sm font-semibold text-gray-700">
+        Username
+      </Label>
+      <Input
+        id="username"
+        type="text"
+        value={formData.username}
+        onChange={(e) => setFormData({ ...formData, username: e.target.value })}
+        placeholder="Enter username"
+        required
+        className="mt-2"
+      />
     </div>
-  );
-};
 
+    <div>
+      <Label htmlFor="password" className="text-sm font-semibold text-gray-700">
+        Password
+      </Label>
+      <Input
+        id="password"
+        type="password"
+        value={formData.password}
+        onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+        placeholder="Enter password"
+        required
+        className="mt-2"
+      />
+    </div>
+
+    <Button
+      type="submit"
+      disabled={isLogging}
+      className="w-full bg-slate-700 hover:bg-slate-800 text-white py-3 text-lg"
+    >
+      {isLogging ? 'Logging in...' : 'Login'}
+    </Button>
+
+    {/* Back to Home */}
+    <div className="mt-8 pt-6 border-t">
+      <Button
+        onClick={() => navigate('/')}
+        variant="outline"
+        className="w-full border-slate-300 text-slate-600 hover:bg-slate-50"
+      >
+        <Home className="w-4 h-4 mr-2" />
+        Back to Home
+      </Button>
+    </div>
+  </form> {/* ✅ Close the form properly here */}
+</CardContent>
+</Card>
+</div>
+);
+};
+ 
 
 
 // Coach Dashboard Component
@@ -1754,7 +1741,6 @@ function App() {
         <Route path="/assessment" element={<AssessmentForm />} />
         <Route path="/coach-login" element={<CoachLogin />} />
         <Route path="/coach-dashboard" element={<CoachDashboard />} />
-        <Route path="/register" element={<RegisterPage />} />  {/* 👈 Add this line */}
         <Route path="/submit" element={<SubmitAssessment />} />
       </Routes>
     </Router>
