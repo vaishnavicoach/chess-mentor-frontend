@@ -7,11 +7,12 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { LogIn, UserPlus, Home } from 'lucide-react';
 
-// ✅ FIX: Use your environment variable instead of hardcoding localhost
+// ✅ Fixed for Create React App (CRA)
 const API =
-  import.meta.env.VITE_API_URL
-    ? `${import.meta.env.VITE_API_URL}/api`
+  process.env.REACT_APP_BACKEND_URL
+    ? `${process.env.REACT_APP_BACKEND_URL}/api`
     : 'http://127.0.0.1:8000/api';
+
 
 const RegisterPage = () => {
   const navigate = useNavigate();

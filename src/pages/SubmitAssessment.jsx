@@ -5,11 +5,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 
-// ✅ FIX: Use Vite-style environment variable (not process.env)
+// ✅ FIXED for Create React App (CRA)
 const API_BASE_URL =
-  import.meta.env.VITE_API_URL
-    ? `${import.meta.env.VITE_API_URL}/api`
+  process.env.REACT_APP_BACKEND_URL
+    ? `${process.env.REACT_APP_BACKEND_URL}/api`
     : "http://127.0.0.1:8000/api";
+
 
 const SubmitAssessment = () => {
   console.log("✅ SubmitAssessment component loaded");

@@ -1,6 +1,9 @@
-// ✅ Define your backend base URL (from .env or local fallback)
-const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
-export default API;
+// ✅ replace with CRA-compatible syntax:
+const API = process.env.REACT_APP_BACKEND_URL
+  ? `${process.env.REACT_APP_BACKEND_URL}/api`
+  : "http://127.0.0.1:8000/api";
+
+console.log("🌍 API endpoint:", API);
 
 // ✅ Example: register a coach
 export async function registerCoach(formData) {
